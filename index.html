@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>Где дешевле</title>
-<meta name="claude:search" content="Сравнение цен на одежду и кроссовки Zara, H&amp;M, Massimo Dutti, Foot Locker, Nike, adidas и других магазинов в Израиле, Австрии, Венгрии, Италии и Греции. Можно листать каталог, вставить ссылку на товар или отсканировать штрихкод, увидеть разницу в процентах и шекелях и сохранить вещь для поездки. Жёлтая шапка, карточки с рисунками одежды. Price comparison, barcode scanner, shopping app.">
+<meta name="claude:search" content="Сравнение цен на одежду и кроссовки Zara, H&amp;M, Massimo Dutti, Foot Locker, Nike, adidas и других магазинов в Израиле и Австрии, в настройках включаются Венгрия, Италия и Греция. Можно листать каталог, вставить ссылку на товар или отсканировать штрихкод, увидеть разницу в процентах и шекелях и сохранить вещь для поездки. Жёлтая шапка, карточки с рисунками одежды. Price comparison, barcode scanner, shopping app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
 <style>
@@ -19,7 +19,7 @@ button,input,select{font:inherit;color:inherit}
 button,.b{min-height:44px;border-radius:10px;border:2px solid currentColor;background:none;padding:8px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 :focus-visible{outline:3px solid #2457ff;outline-offset:2px}
 [aria-pressed=true]{background:#161511;color:var(--y);border-color:#161511}
-main [aria-pressed=true],dialog [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main [aria-pressed=true],dialog [aria-pressed=true],footer [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px;gap:8px}.tabs button{padding:8px 4px}
 .pane{margin-top:16px;max-width:640px}
@@ -54,12 +54,13 @@ dialog::backdrop{background:#000a}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:22px}details[open]>summary::before{content:"–"}
 .cell{position:relative;display:grid}.cell .card{padding-inline-end:52px}.h{position:absolute;top:4px;right:4px;width:44px;padding:0;border:0}main .h[aria-pressed=true]{background:none;color:var(--red)}.dn{margin-top:6px;border-color:var(--line)}.done .card{opacity:.55}
 #trip{margin-bottom:20px;max-width:760px}.tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}.tt strong{display:block;font-size:22px;line-height:1.2}.tt small{color:var(--soft);font-size:14px}
+#tos{border:0;padding:0 4px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
 footer{background:var(--card)}footer .w{padding-block:24px 36px}footer p{max-width:70ch;margin:0 0 10px}
 [hidden]{display:none!important}
 </style></head><body>
 <header><div class="w">
 <h1>Где дешевле</h1>
-<p>Одежда и кроссовки: цена в Израиле против Австрии, Венгрии, Италии и Греции.</p>
+<p><span id="sub">Одежда и кроссовки: цена в Израиле против Австрии.</span> <button id="tos">Настройки</button></p>
 <div class="tabs" id="tabs"><button data-t="cat">Каталог</button><button data-t="link">Ссылка</button><button data-t="scan">Сканер</button></div>
 <div class="pane" id="p-link" hidden><form class="go" id="lf"><input id="link" aria-label="Ссылка или артикул" placeholder="Ссылка или артикул, 3046/317" autocomplete="off"><button class="fill">Сравнить</button></form></div>
 <div class="pane" id="p-scan" hidden>
@@ -74,12 +75,14 @@ footer{background:var(--card)}footer .w{padding-block:24px 36px}footer p{max-wid
 <p>Открой израильский магазин, скопируй ссылку на товар и вставь её во вкладке «Ссылка». Подходят и другие магазины: Pull&amp;Bear, Bershka, Stradivarius, Mango, Levi's.</p>
 <div class="row" style="margin-bottom:16px"><a class="b" href="https://www.zara.com/il/" target="_blank" rel="noopener">Zara</a><a class="b" href="https://www2.hm.com/hw_il/index.html" target="_blank" rel="noopener">H&amp;M</a><a class="b" href="https://www.massimodutti.com/il/" target="_blank" rel="noopener">Massimo Dutti</a><a class="b" href="https://footlocker.co.il/" target="_blank" rel="noopener">Foot Locker</a><a class="b" href="https://www.nike.com/il/" target="_blank" rel="noopener">Nike</a><a class="b" href="https://www.adidas.co.il/" target="_blank" rel="noopener">adidas</a></div>
 <p class="s" id="note"></p>
+<h2 id="set" style="margin-top:24px">Настройки</h2>
+<details open><summary>С какими странами сравнивать</summary><div class="row" id="cs"></div><p class="s" id="cn" style="margin-top:10px">Каждая страна добавляет один платный запрос при автозагрузке.</p></details>
 <details id="kd"><summary>Автозагрузка цен и фото</summary><form class="keys" id="kf" autocomplete="off">
 <p>Вставь ключ, и по ссылке на товар цены и фото загрузятся сами. Ключи хранятся только в этом браузере.</p>
 <label>Ключ Apify: Zara, Massimo Dutti, Pull&amp;Bear, Bershka, Stradivarius<input id="k-apify" type="password" autocomplete="off" placeholder="Personal API token"></label>
 <label>Ключ ReefAPI: H&amp;M и Nike<input id="k-reef" type="password" autocomplete="off" placeholder="API key"></label>
 <div class="row"><button>Сохранить и проверить</button></div><p class="warn" id="ks" role="status"></p></form></details>
-<details><summary>Курс валют</summary><div class="two"><label>1 евро в шекелях<input id="rE" inputmode="decimal"></label><label>100 форинтов в шекелях<input id="rH" inputmode="decimal"></label></div></details>
+<details><summary>Курс валют</summary><div class="two"><label>1 евро в шекелях<input id="rE" inputmode="decimal"></label><label id="rHl">100 форинтов в шекелях<input id="rH" inputmode="decimal"></label></div><div class="row" style="margin-top:10px"><button type="button" id="rr">Вернуть курс ЕЦБ</button></div><p class="warn" id="rs" role="status"></p></details>
 </div></footer>
 <dialog id="d" aria-labelledby="dt"><div class="in" id="di"></div></dialog>
 <script src="prices.js"></script><script src="zxing.js"></script>
@@ -87,7 +90,9 @@ footer{background:var(--card)}footer .w{padding-block:24px 36px}footer p{max-wid
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const C={IL:['Израиль','в Израиле','ILS'],AT:['Австрия','в Австрии','EUR'],HU:['Венгрия','в Венгрии','HUF'],IT:['Италия','в Италии','EUR'],GR:['Греция','в Греции','EUR']},AB=['AT','HU','IT','GR'];
+const C={IL:['Израиль','в Израиле','ILS'],AT:['Австрия','в Австрии','EUR','Австрии'],HU:['Венгрия','в Венгрии','HUF','Венгрии'],IT:['Италия','в Италии','EUR','Италии'],GR:['Греция','в Греции','EUR','Греции']},ALL=['AT','HU','IT','GR'];
+// какие страны сравнивать, выбирается в настройках
+let AB=ALL.filter(c=>load('pc-countries',['AT']).includes(c));if(!AB.length)AB=['AT'];const CO=()=>['IL',...AB];
 const S={zara:'Zara',hm:'H&M',md:'Massimo Dutti',fl:'Foot Locker',nike:'Nike',adi:'adidas',x:'Другие'};
 const loc={zara:{IL:'il',AT:'at',HU:'hu',IT:'it',GR:'gr'},hm:{IL:'hw_il',AT:'de_at',HU:'hu_hu',IT:'it_it',GR:'el_gr'},md:{IL:'il',AT:'at',HU:'hu',IT:'it',GR:'gr'}};
 const SH=new Set(['fl','nike','adi']);
@@ -113,8 +118,11 @@ const heart=on=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="tr
 let fav=load('pc-fav',{});
 const favs=()=>Object.keys(fav).filter(k=>KEY.test(k)&&(base[k]||mine[k]));
 const toggle=k=>{if(fav[k])delete fav[k];else{fav[k]={t:Date.now()};if(!base[k]&&!mine[k]){const i=get(k);mine[k]={name:i.name,brand:i.brand,link:i.link,p:{}};save('pc-items',mine)}}save('pc-fav',fav);cat()};
+let ecb={...PRICES.rates};
 let mine=load('pc-items',{}),bars=load('pc-bars',{}),rates={...PRICES.rates},full=false,shop='all',tab='cat',cur=null,pend=null,pshop='zara';
-const own=load('pc-rates',null);if(own)rates={...rates,...own,date:'вручную'};
+// свой курс: старые версии могли сохранить «3,55» как 355, такие значения отбрасываем
+const sane={EUR:[2,8],HUF:[.003,.03]},okRate=(c,v)=>v>=sane[c][0]&&v<=sane[c][1];
+const own={};for(const c in sane){const v=load('pc-rates',{})[c];if(okRate(c,v)&&Math.abs(v-PRICES.rates[c])>1e-9)own[c]=v}Object.assign(rates,own);
 const base={};for(const i of PRICES.items)base[i.shop+'-'+i.code]=i;
 const KEY=/^(zara|md)-\d{8}$|^hm-\d{10}$|^(fl|nike|adi)-[A-Z0-9]{5,10}(-\d{3})?$|^x-[a-z0-9]+_[A-Za-z0-9]+$/;
 const get=k=>{const b=base[k],m=mine[k],s=k.slice(0,k.indexOf('-')),c=k.slice(s.length+1);const brand=s==='x'?m?.brand||b?.brand||BR[c.split('_')[0]]||c.split('_')[0]:S[s];return{shop:s,code:c,brand,link:m?.link||b?.link,img:m?.img||b?.img,type:b?.type||(SH.has(s)?'shoe':'other'),name:m?.name||b?.name||`${brand} ${art(s,c)}`,p:{...b?.p,...m?.p}}};
@@ -132,14 +140,14 @@ function cat(){
   trip();
   $('grid').innerHTML=(shop==='fav'?favs():keys().filter(k=>shop==='all'||k.startsWith(shop+'-'))).map(k=>{
     const it=get(k),i=ils(it,'IL'),b=best(it),v=b&&ils(it,b),q=it.p.IL;
-    return `<div class="cell ${shop==='fav'&&fav[k]?.done?'done':''}"><button class="card" data-k="${k}">${pic(it)}<span><small>${esc(it.brand)}</small><b>${esc(it.name)}</b><span class="il">${i==null?'Цена не записана':money(i,'ILS')}</span> ${!full&&q&&q[0]>q[1]?`<s>${money(q[0],'ILS')}</s>`:''}<br>${i!=null&&b?(v<i?`<span class="tag">−${pct(v,i)}% ${C[b][1]}</span>`:'<small>В Израиле дешевле всего</small>'):''}</span></button><button class="h" data-h="${k}" aria-pressed="${!!fav[k]}" aria-label="Сохранить: ${esc(it.name)}">${heart(fav[k])}</button>${shop==='fav'?`<button class="dn" data-n="${k}" aria-pressed="${!!fav[k]?.done}">Куплено</button>`:''}</div>`}).join('');
+    return `<div class="cell ${shop==='fav'&&fav[k]?.done?'done':''}"><button class="card" data-k="${k}">${pic(it)}<span><small>${esc(it.brand)}</small><b>${esc(it.name)}</b><span class="il">${i==null?'Цена не записана':money(i,'ILS')}</span> ${!full&&q&&q[0]>q[1]?`<s>${money(q[0],'ILS')}</s>`:''}<br>${i!=null&&b?(v<i?`<span class="tag">−${pct(v,i)}% ${C[b][1]}</span>`:'<small>В Израиле не дороже</small>'):b?'':`<small>Нет цены ${AB.map(c=>C[c][1]).join(', ')}</small>`}</span></button><button class="h" data-h="${k}" aria-pressed="${!!fav[k]}" aria-label="Сохранить: ${esc(it.name)}">${heart(fav[k])}</button>${shop==='fav'?`<button class="dn" data-n="${k}" aria-pressed="${!!fav[k]?.done}">Куплено</button>`:''}</div>`}).join('');
 }
 function trip(){
   const el=$('trip');el.hidden=shop!=='fav';if(el.hidden)return;
   const l=favs().filter(k=>!fav[k].done).map(get);
   if(!favs().length){el.innerHTML='<p>Пока пусто. Нажми на сердечко у вещи, и она появится здесь. В поездке откроешь список и сразу попадёшь на её страницу в местном магазине.</p>';return}
   const t=AB.map(k=>{const a=l.filter(i=>ils(i,k)!=null&&ils(i,'IL')!=null);return{k,n:a.length,s:a.reduce((x,i)=>x+ils(i,'IL')-ils(i,k),0)}});
-  el.innerHTML=`<h2>Если купить всё в одной стране</h2><div class="tt">${t.map(x=>`<div><b>${C[x.k][0]}</b><strong class="${x.s<0?'up':''}">${x.n?(x.s<0?'дороже на ':'−')+num(Math.abs(x.s),0)+' ₪':'нет цен'}</strong><small>цены есть на ${x.n} из ${l.length}</small></div>`).join('')}</div><div class="row"><button id="copy">Скопировать список</button></div>`;
+  el.innerHTML=`<h2>Если купить всё ${AB.length>1?'в одной стране':C[AB[0]][1]}</h2><div class="tt">${t.map(x=>`<div><b>${C[x.k][0]}</b><strong class="${x.s<0?'up':''}">${x.n?(x.s<0?'дороже на ':'−')+num(Math.abs(x.s),0)+' ₪':'нет цен'}</strong><small>цены есть на ${x.n} из ${l.length}</small></div>`).join('')}</div><div class="row"><button id="copy">Скопировать список</button></div>`;
 }
 async function copy(){
   const t=favs().filter(k=>!fav[k].done).map(k=>{const i=get(k),b=best(i);return`${i.brand}: ${i.name}, артикул ${art(i.shop,i.code)}\nИзраиль: ${ils(i,'IL')==null?'нет цены':money(ils(i,'IL'),'ILS')}\n`+AB.map(c=>`${C[c][0]}: ${ils(i,c)==null?'нет цены':money(pr(i,c),cu(i,c))+' (≈ '+num(ils(i,c),0)+' ₪)'} ${url(i.shop,i.code,c)}`).join('\n')}).join('\n\n');
@@ -158,7 +166,7 @@ async function call(u,key,body){
   if(!q.ok)throw /not.?found|unavailable/i.test(JSON.stringify(j?.error||''))&&q.status!==401?'нет в этой стране':why(q.status);
   return j;
 }
-const val=x=>{if(x&&typeof x==='object')x=x.value??x.amount??x.price;const n=typeof x==='number'?x:toN(x??'');return n>0?n:null};
+const val=(x,c)=>{if(x&&typeof x==='object')x=x.value??x.amount??x.price;const n=typeof x==='number'?x:toN(x??'',c);return n>0?n:null};
 const pick=(o,...f)=>{for(const x of f)if(o?.[x]!=null&&o[x]!=='')return o[x];return null};
 // приводим ответ к виду {name,img,now,was,cur}
 function read(o,it){
@@ -166,11 +174,11 @@ function read(o,it){
   const ref=String(o.reference||'')+' '+String(o.display_reference||'');
   if((it.shop==='zara'||it.shop==='md')&&/\d/.test(ref)&&!ref.replace(/\D/g,'').includes(it.code.slice(1)))throw'нашлась другая вещь';
   const all=[].concat(o.variants||[],o.colors||[],o.colorways||[]).filter(x=>x&&typeof x==='object'),v=it.shop==='hm'||it.shop==='nike'?all.find(x=>[x.article_code,x.style_color,x.code,x.id].includes(it.code)):null;
-  const now=val(pick(v,'price','current_price'))??val(pick(o,'price','current_price'));
-  if(now==null)throw'цены в ответе нет';
-  const was=val(pick(v,'regular_price','original_price','full_price'))??val(pick(o,'old_price','regular_price','original_price','full_price'));
-  let img=pick(v,'image')||pick(o,'main_image','image')||[].concat(o.images||[])[0];if(img&&typeof img==='object')img=img.url||img.src;
   const cur=String(pick(o,'currency')||pick(o.price,'currency')||pick(v,'currency')||'').toUpperCase();
+  const now=val(pick(v,'price','current_price'),cur)??val(pick(o,'price','current_price'),cur);
+  if(now==null)throw'цены в ответе нет';
+  const was=val(pick(v,'regular_price','original_price','full_price'),cur)??val(pick(o,'old_price','regular_price','original_price','full_price'),cur);
+  let img=pick(v,'image')||pick(o,'main_image','image')||[].concat(o.images||[])[0];if(img&&typeof img==='object')img=img.url||img.src;
   return{name:pick(o,'name_en','name','title'),img:typeof img==='string'?img.replace(/^\/\//,'https://'):null,now,was:was>now?was:now,cur};
 }
 async function one(it,c,[p,b]){
@@ -191,8 +199,8 @@ async function one(it,c,[p,b]){
 const busy=k=>job[k]&&Object.values(job[k]).includes('…');
 async function pull(k){
   const it=get(k),p=prov(it);if(!p||!keysv[p[0]]||busy(k))return;
-  job[k]={};for(const c in C)job[k][c]='…';repaint(k);
-  await Promise.all(Object.keys(C).map(async c=>{
+  job[k]={};for(const c of CO())job[k][c]='…';repaint(k);
+  await Promise.all(CO().map(async c=>{
     try{const x=await one(it,c,p),m=mine[k]=mine[k]||{p:{}};m.p={...m.p,[c]:[x.was,x.now,today(),x.cur||cu(it,c)]};
       if(it.shop==='x')m.brand=it.brand;if(links[k])m.link=links[k];if(x.img)m.img=(!m.img||c==='IL')?x.img:m.img;
       if(x.name&&!base[k]&&!m.named&&(!m.auto||c==='AT')){m.name=String(x.name).slice(0,80);m.auto=1}
@@ -204,7 +212,7 @@ async function pull(k){
 const repaint=k=>{if(cur===k&&$('d').open&&!(document.activeElement?.closest?.('#ef')))show(k,1)};
 function show(k,again){
   cur=k;const it=get(k),i=ils(it,'IL'),b=best(it),v=b&&ils(it,b);
-  const max=Math.max(...Object.keys(C).map(c=>ils(it,c)||0),1),miss=!it.p.IL||!b,pv=prov(it),on=pv&&keysv[pv[0]],wait=busy(k);
+  const max=Math.max(...CO().map(c=>ils(it,c)||0),1),miss=!it.p.IL||!b,pv=prov(it),on=pv&&keysv[pv[0]],wait=busy(k);
   const line=c=>{const u=url(it.shop,it.code,c),x=ils(it,c),q=it.p[c],d=x!=null&&i!=null&&c!=='IL'?x-i:null;
     return `<div class="c ${c==='IL'?'ilr':c===b?'best':''}"><div class="l"><b>${C[c][0]}</b><span>${job[k]?.[c]==='…'?'<span class="load">загружаю…</span>':x==null?'нет цены':c==='IL'?money(x,'ILS'):'≈ '+num(x,0)+' ₪'}</span></div>`+
     (job[k]?.[c]&&job[k][c]!=='…'?`<div class="s">Не загрузилось: ${esc(job[k][c])}</div>`:'')+
@@ -214,17 +222,17 @@ function show(k,again){
   $('di').innerHTML=`<div class="top"><div><span class="s">${esc(it.brand)}, артикул ${art(it.shop,it.code)}</span><h2 id="dt">${esc(it.name)}</h2></div><button id="x" aria-label="Закрыть">×</button></div>
   ${it.img?pic(it,1):''}
   <div class="row"><button id="sv" aria-pressed="${!!fav[k]}" style="gap:8px">${heart(fav[k])}${fav[k]?'Сохранено':'Сохранить'}</button><button data-f="0" aria-pressed="${!full}">Цена сейчас</button><button data-f="1" aria-pressed="${full}">Без скидок</button>${on?`<button id="up" ${wait?'disabled':''}>${wait?'Загружаю…':'Обновить цены и фото'}</button>`:''}</div>
-  ${pv&&!on?`<p class="warn">Цены и фото загрузятся сами, если внизу главной страницы добавить ключ ${pv[0]==='apify'?'Apify':'ReefAPI'}.</p>`:''}
-  <div class="verdict">${wait&&miss?'<strong>Загружаю цены</strong>Обычно это занимает до минуты. Страницу не закрывай.':miss?'<strong>Не хватает цен</strong>Открой товар по ссылкам ниже и впиши цены. Разницу посчитаю сразу.':v<i?`<strong>Дешевле всего ${C[b][1]}: −${pct(v,i)}%</strong>Экономия ${num(i-v,0)} ₪ с одной вещи.`:'<strong>Дешевле всего в Израиле</strong>За границей эта вещь не выгоднее.'}</div>
+  ${pv&&!on?`<p class="warn">Цены и фото загрузятся сами, если в настройках внизу страницы добавить ключ ${pv[0]==='apify'?'Apify':'ReefAPI'}.</p>`:''}
+  <div class="verdict">${wait&&miss?'<strong>Загружаю цены</strong>Обычно это занимает до минуты. Страницу не закрывай.':miss?'<strong>Не хватает цен</strong>Открой товар по ссылкам ниже и впиши цены. Разницу посчитаю сразу.':v<i?`<strong>${AB.length>1?`Дешевле всего ${C[b][1]}: −${pct(v,i)}%`:`${C[b][1][0].toUpperCase()+C[b][1].slice(1)} дешевле на ${pct(v,i)}%`}</strong>Экономия ${num(i-v,0)} ₪ с одной вещи.`:'<strong>В Израиле не дороже</strong>За границей эта вещь не выгоднее.'}</div>
   ${['IL',...AB].map(line).join('')}
-  <details ${miss&&!wait&&!on?'open':''}><summary>Вписать свои цены</summary><form id="ef"><label>Название<input id="e-name" value="${esc(it.name)}" maxlength="80"></label><div class="two" style="margin:10px 0">${Object.keys(C).map(c=>`<label>${C[c][0]}, ${{ILS:'₪',EUR:'€',HUF:'Ft'}[cu(it,c)]}<input id="e-${c}" inputmode="decimal" value="${it.p[c]?String(it.p[c][1]).replace('.',','):''}"></label>`).join('')}</div><div class="row"><button>Сохранить</button>${mine[k]?`<button type="button" id="del">${base[k]?'Вернуть цены каталога':'Удалить вещь'}</button>`:''}</div></form></details>`;
+  <details ${miss&&!wait&&!on?'open':''}><summary>Вписать свои цены</summary><form id="ef"><label>Название<input id="e-name" value="${esc(it.name)}" maxlength="80"></label><div class="two" style="margin:10px 0">${CO().map(c=>`<label>${C[c][0]}, ${{ILS:'₪',EUR:'€',HUF:'Ft'}[cu(it,c)]}<input id="e-${c}" inputmode="decimal" value="${it.p[c]?String(it.p[c][1]).replace('.',','):''}"></label>`).join('')}</div><div class="row"><button>Сохранить</button>${mine[k]?`<button type="button" id="del">${base[k]?'Вернуть цены каталога':'Удалить вещь'}</button>`:''}</div></form></details>`;
   if(!$('d').open)$('d').showModal();
-  if(!again&&on&&!job[k]&&!Object.keys(C).some(c=>it.p[c]))pull(k);
+  if(!again&&on&&!job[k]&&!CO().some(c=>it.p[c]))pull(k);
 }
 const go=k=>{say('');$('ask').hidden=true;location.hash===('#'+k)?show(k):location.hash=k};
 const route=()=>{const k=location.hash.slice(1);if(KEY.test(k))show(k);else if($('d').open)$('d').close()};
 const say=t=>$('msg').textContent=t;
-const toN=s=>{s=String(s).replace(/[\s\u00a0₪€]|Ft/gi,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=parseFloat(s);return n>0&&isFinite(n)?n:null};
+const toN=(s,cur)=>{s=String(s).replace(/[\s\u00a0\u202f₪€]|Ft/gi,'');if(cur==='HUF'&&/^\d{1,3}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=parseFloat(s);return n>0&&isFinite(n)?n:null};
 
 function parse(t,s){
   t=t.trim();let m;
@@ -294,11 +302,18 @@ async function photo(f){
   try{i.src=u;await i.decode();const t=decode(i,i.naturalWidth,i.naturalHeight);if(t)scanned(t);else say('Штрихкод на фото не читается. Сними ближе и ровнее, без бликов.')}catch{say('Это фото не открылось. Попробуй другое.')}finally{URL.revokeObjectURL(u);$('ph').value=''}
 }
 function setTab(t){tab=t;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.t===t);$('p-link').hidden=t!=='link';$('p-scan').hidden=t!=='scan';$('ask').hidden=true;say('');if(t!=='scan')stop()}
-function note(){$('note').textContent=`Цены каталога сняты с сайтов магазинов ${PRICES.checked}, более старые подписаны. Скидки в странах начинаются в разное время, поэтому есть переключатель «Без скидок». Курс: 1 € = ${num(rates.EUR,2)} ₪, 100 Ft = ${num(rates.HUF*100,2)} ₪ (${rates.date}).`;$('rE').value=num(rates.EUR,4);$('rH').value=num(rates.HUF*100,4)}
+function note(){
+  const hu=AB.includes('HU'),g=AB.map(c=>C[c][3]),l=g.length>1?g.slice(0,-1).join(', ')+' и '+g.at(-1):g[0];
+  $('sub').textContent='Одежда и кроссовки: цена в Израиле против '+l+'.';
+  $('note').textContent=`Цены каталога сняты с сайтов магазинов ${PRICES.checked}, более старые подписаны. Скидки в странах начинаются в разное время, поэтому есть переключатель «Без скидок». Курс: 1 € = ${num(rates.EUR,2)} ₪${own.EUR?' (свой)':''}${hu?`, 100 Ft = ${num(rates.HUF*100,2)} ₪${own.HUF?' (свой)':''}`:''}, ${rates.date}.`;
+  $('rE').value=num(rates.EUR,4);$('rH').value=num(rates.HUF*100,4);$('rHl').hidden=!hu;
+  $('cs').innerHTML=ALL.map(c=>`<button type="button" data-c="${c}" aria-pressed="${AB.includes(c)}">${C[c][0]}</button>`).join('')}
 
 $('tabs').onclick=e=>e.target.dataset.t&&setTab(e.target.dataset.t);
 $('fs').onclick=e=>{if(e.target.dataset.s){shop=e.target.dataset.s;cat()}};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,h,n}=b.dataset;if(k)go(k);else if(h)toggle(h);else if(n){fav[n].done=!fav[n].done;save('pc-fav',fav);cat()}};
+$('tos').onclick=()=>$('set').scrollIntoView();
+$('cs').onclick=e=>{const c=e.target.dataset.c;if(!c)return;const n=AB.includes(c)?AB.filter(x=>x!==c):ALL.filter(x=>AB.includes(x)||x===c);if(!n.length){$('cn').textContent='Хотя бы одна страна должна остаться.';return}AB=n;save('pc-countries',AB);$('cn').textContent='Каждая страна добавляет один платный запрос при автозагрузке.';note();cat()};
 $('trip').onclick=e=>e.target.id==='copy'&&copy();
 $('lf').onsubmit=e=>{e.preventDefault();tryText($('link').value)};
 $('link').addEventListener('paste',()=>setTimeout(()=>{if(typeof parse($('link').value)==='string')tryText($('link').value)}));
@@ -307,10 +322,12 @@ $('ask').onsubmit=e=>{e.preventDefault();const k=parse($('art').value,pshop);if(
 $('cam').onclick=cam;$('ph').onchange=e=>e.target.files[0]&&photo(e.target.files[0]);
 $('d').onclick=e=>{const t=e.target;if(t.id==='up')pull(cur);else if(t.closest('#sv')){toggle(cur);show(cur)}else if(t===$('d')||t.id==='x')$('d').close();else if(t.dataset.f){full=t.dataset.f==='1';show(cur);cat()}else if(t.id==='del'){delete mine[cur];save('pc-items',mine);if(!base[cur]){delete fav[cur];save('pc-fav',fav)}cat();base[cur]?show(cur):$('d').close()}};
 $('d').onclose=()=>{if(!$('d').open&&location.hash==='#'+cur)history.replaceState(null,'',location.pathname+location.search)};
-$('di').onsubmit=e=>{e.preventDefault();const old=get(cur),p={},dt=today();
-  for(const c in C){const v=toN($('e-'+c).value),o=old.p[c];if(v==null)p[c]=null;else if(!o||o[1]!==v)p[c]=[v,v,dt,cu(old,c)];else p[c]=o}
+$('di').onsubmit=e=>{e.preventDefault();const old=get(cur),p={...mine[cur]?.p},dt=today();
+  for(const c of CO()){const v=toN($('e-'+c).value,cu(old,c)),o=old.p[c];if(v==null)p[c]=null;else if(!o||o[1]!==v)p[c]=[v,v,dt,cu(old,c)];else p[c]=o}
   const nm=$('e-name').value.trim()||old.name;mine[cur]={...mine[cur],name:nm,named:mine[cur]?.named||nm!==old.name,p};delete job[cur];document.activeElement?.blur();save('pc-items',mine);cat();show(cur)};
-for(const [i,c,q] of[['rE','EUR',1],['rH','HUF',100]])$(i).onchange=()=>{const v=toN($(i).value);if(v){rates[c]=v/q;rates.date='вручную';save('pc-rates',{EUR:rates.EUR,HUF:rates.HUF})}note();cat()};
+for(const [i,c,q] of[['rE','EUR',1],['rH','HUF',100]])$(i).onchange=()=>{const v=parseFloat($(i).value.replace(/\s/g,'').replace(',','.'))/q;
+  if(okRate(c,v)){rates[c]=own[c]=v;save('pc-rates',own);$('rs').textContent='Свой курс сохранён.'}else $('rs').textContent='Такой курс не похож на настоящий, оставил прежний.';note();cat()};
+$('rr').onclick=()=>{for(const c in own)delete own[c];save('pc-rates',own);Object.assign(rates,ecb);$('rs').textContent='Вернул курс ЕЦБ.';note();cat()};
 $('k-apify').value=keysv.apify||'';$('k-reef').value=keysv.reef||'';if(!keysv.apify&&!keysv.reef)$('kd').open=true;
 $('kf').onsubmit=async e=>{e.preventDefault();keysv={apify:$('k-apify').value.trim(),reef:$('k-reef').value.trim()};save('pc-keys',keysv);
   if(!keysv.apify&&!keysv.reef){$('ks').textContent='Ключей нет, автозагрузка выключена.';return}
@@ -323,6 +340,6 @@ document.addEventListener('error',e=>{if(e.target.matches?.('.pic img'))e.target
 addEventListener('hashchange',route);
 setTab('cat');cat();note();route();
 // свежий курс ЕЦБ; где сеть закрыта, остаётся курс из prices.js
-if(!own)fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=ILS,HUF').then(r=>r.json()).then(j=>{const e=+j.rates.ILS,h=+j.rates.HUF;if(e>0&&h>0){rates={EUR:e,HUF:e/h,date:String(j.date).split('-').reverse().join('.')};note();cat();if($('d').open&&!$('di').contains(document.activeElement))show(cur)}}).catch(()=>{});
+fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=ILS,HUF').then(r=>r.json()).then(j=>{const e=+j.rates.ILS,f=e/+j.rates.HUF;if(okRate('EUR',e)&&okRate('HUF',f)){ecb={EUR:e,HUF:f,date:String(j.date).split('-').reverse().join('.')};rates={...ecb,...own};note();cat();if(cur)repaint(cur)}}).catch(()=>{});
 }
 </script></body></html>
