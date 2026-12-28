@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Где дешевле</title>
+<meta name="claude:search" content="Сравнение цен на одежду и кроссовки Zara, H&amp;M, Massimo Dutti, Foot Locker, Nike, adidas и других магазинов в Израиле, Австрии, Венгрии, Италии и Греции. Можно листать каталог, вставить ссылку на товар или отсканировать штрихкод, увидеть разницу в процентах и шекелях и сохранить вещь для поездки. Жёлтая шапка, карточки с рисунками одежды. Price comparison, barcode scanner, shopping app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161511);--ink:light-dark(#161511,#f6f3e8);--soft:light-dark(#5b584e,#b5b0a0);--line:light-dark(#dedacb,#3a372d);--card:light-dark(#f7f5ec,#23211a);--cloth:light-dark(#fff,#312e24);--y:#ffd21f;--red:light-dark(#c81e1e,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--y);color:#161511}
+.w{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}
+header .w{padding-block:24px 20px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:800;margin:0 0 6px;letter-spacing:-.02em}
+header p{margin:0 0 18px;max-width:56ch}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+button,input,select{font:inherit;color:inherit}
+button,.b{min-height:44px;border-radius:10px;border:2px solid currentColor;background:none;padding:8px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #2457ff;outline-offset:2px}
+[aria-pressed=true]{background:#161511;color:var(--y);border-color:#161511}
+main [aria-pressed=true],dialog [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px;gap:8px}.tabs button{padding:8px 4px}
+.pane{margin-top:16px;max-width:640px}
+input,select{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;background:var(--bg)}
+header input{background:#fff;color:#161511;border-color:#161511}
+.go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+header .fill{background:#161511;color:#fff;border-color:#161511}
+.msg{margin:10px 0 0;font-weight:600}.msg:empty{display:none}
+video{width:100%;max-height:46vh;object-fit:cover;border-radius:12px;background:#161511;display:block;margin-bottom:10px}
+main.w{padding-block:24px 48px}
+.f{margin-bottom:18px}.f button{border-color:var(--line);padding:6px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;text-align:start;align-items:center;justify-content:stretch;background:var(--card);border:0;border-radius:14px;padding:12px;font-weight:400}
+.card:hover{outline:2px solid var(--ink)}
+.pic{background:var(--cloth);border-radius:10px;height:112px;display:grid;place-items:center}.pic svg{height:92px;width:72px}
+.card b{display:block;line-height:1.25}.card small,.s{color:var(--soft);font-size:14px}
+.tag{display:inline-block;background:var(--y);color:#161511;font-weight:800;border-radius:6px;padding:1px 8px;margin-top:4px;font-size:15px}
+.il{font-weight:800;font-size:18px}s{color:var(--soft);font-weight:400;font-size:14px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(680px,100%);max-width:100%;max-height:94%;border-radius:18px;margin:auto}
+dialog::backdrop{background:#000a}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0}}
+.in{padding:18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;margin-bottom:14px}.top h2{margin:0;font-size:24px}.top{align-items:start}.top button{padding:0;width:44px;font-size:22px}
+.verdict{background:var(--y);color:#161511;border-radius:12px;padding:14px 16px;margin:14px 0}.verdict strong{font-size:26px;line-height:1.15;display:block;font-weight:800}
+.c{padding:12px 0;border-top:1px solid var(--line)}
+.l{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.l b{font-size:17px}.l span:last-child{font-weight:800;text-align:end}
+.bar{height:12px;border-radius:6px;background:var(--card);margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--soft);border-radius:6px}.best .bar i{background:var(--y)}.c.ilr .bar i{background:var(--ink)}
+.up{color:var(--red)}
+.c a,footer a{color:inherit;text-underline-offset:3px;display:inline-block;padding:10px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}label{display:block;font-size:14px;font-weight:600}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:22px}details[open]>summary::before{content:"–"}
+.cell{position:relative;display:grid}.cell .card{padding-inline-end:52px}.h{position:absolute;top:4px;right:4px;width:44px;padding:0;border:0}main .h[aria-pressed=true]{background:none;color:var(--red)}.dn{margin-top:6px;border-color:var(--line)}.done .card{opacity:.55}
+#trip{margin-bottom:20px;max-width:760px}.tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}.tt strong{display:block;font-size:22px;line-height:1.2}.tt small{color:var(--soft);font-size:14px}
+footer{background:var(--card)}footer .w{padding-block:24px 36px}footer p{max-width:70ch;margin:0 0 10px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="w">
+<h1>Где дешевле</h1>
+<p>Одежда и кроссовки: цена в Израиле против Австрии, Венгрии, Италии и Греции.</p>
+<div class="tabs" id="tabs"><button data-t="cat">Каталог</button><button data-t="link">Ссылка</button><button data-t="scan">Сканер</button></div>
+<div class="pane" id="p-link" hidden><form class="go" id="lf"><input id="link" aria-label="Ссылка или артикул" placeholder="Ссылка или артикул, 3046/317" autocomplete="off"><button class="fill">Сравнить</button></form></div>
+<div class="pane" id="p-scan" hidden>
+<video id="v" playsinline muted hidden></video>
+<div class="row"><button class="fill" id="cam">Включить камеру</button><label class="b" for="ph" style="font-size:16px">Фото штрихкода</label><input id="ph" type="file" accept="image/*" capture="environment" hidden></div>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<form class="pane" id="ask" hidden><p id="askt"></p><div class="row" id="shops" style="margin-bottom:8px"></div><div class="go"><input id="art" aria-label="Артикул с бирки" placeholder="Артикул с бирки" autocomplete="off"><button class="fill">Дальше</button></div></form>
+</div></header>
+<main class="w"><div class="row f" id="fs"></div><section id="trip" hidden></section><div class="grid" id="grid"></div></main>
+<footer><div class="w"><h2>Нужна другая вещь?</h2>
+<p>Открой израильский магазин, скопируй ссылку на товар и вставь её во вкладке «Ссылка». Подходят и другие магазины: Pull&amp;Bear, Bershka, Stradivarius, Mango, Levi's.</p>
+<div class="row" style="margin-bottom:16px"><a class="b" href="https://www.zara.com/il/" target="_blank" rel="noopener">Zara</a><a class="b" href="https://www2.hm.com/hw_il/index.html" target="_blank" rel="noopener">H&amp;M</a><a class="b" href="https://www.massimodutti.com/il/" target="_blank" rel="noopener">Massimo Dutti</a><a class="b" href="https://footlocker.co.il/" target="_blank" rel="noopener">Foot Locker</a><a class="b" href="https://www.nike.com/il/" target="_blank" rel="noopener">Nike</a><a class="b" href="https://www.adidas.co.il/" target="_blank" rel="noopener">adidas</a></div>
+<p class="s" id="note"></p>
+<details><summary>Курс валют</summary><div class="two"><label>1 евро в шекелях<input id="rE" inputmode="decimal"></label><label>100 форинтов в шекелях<input id="rH" inputmode="decimal"></label></div></details>
+</div></footer>
+<dialog id="d" aria-labelledby="dt"><div class="in" id="di"></div></dialog>
+<script src="prices.js"></script><script src="zxing.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const C={IL:['Израиль','в Израиле','ILS'],AT:['Австрия','в Австрии','EUR'],HU:['Венгрия','в Венгрии','HUF'],IT:['Италия','в Италии','EUR'],GR:['Греция','в Греции','EUR']},AB=['AT','HU','IT','GR'];
+const S={zara:'Zara',hm:'H&M',md:'Massimo Dutti',fl:'Foot Locker',nike:'Nike',adi:'adidas',x:'Другие'};
+const loc={zara:{IL:'il',AT:'at',HU:'hu',IT:'it',GR:'gr'},hm:{IL:'hw_il',AT:'de_at',HU:'hu_hu',IT:'it_it',GR:'el_gr'},md:{IL:'il',AT:'at',HU:'hu',IT:'it',GR:'gr'}};
+const SH=new Set(['fl','nike','adi']);
+const BR={mango:'Mango',pullandbear:'Pull&Bear',bershka:'Bershka',stradivarius:'Stradivarius',levi:"Levi's",levis:"Levi's",tommy:'Tommy Hilfiger',calvinklein:'Calvin Klein',lacoste:'Lacoste',oysho:'Oysho',uniqlo:'Uniqlo'},EN={IL:'Israel',AT:'Austria',HU:'Hungary',IT:'Italy',GR:'Greece'};
+// ссылка на ту же вещь в другой стране: меняем код страны в адресе, а если его нет, ищем
+const swap=(link,k,q)=>{try{const u=new URL(link),a=u.pathname.split('/'),i=a.findIndex((x,n)=>n&&n<3&&/^(il|at|hu|it|gr)$/i.test(x));if(i>0){const up=a[i]===a[i].toUpperCase();a[i]=up?k:k.toLowerCase();if(/^(he|iw|de|hu|it|el)$/i.test(a[i+1]||''))a[i+1]='en';return u.origin+a.join('/')}if(k==='IL')return u.href}catch{}return'https://www.google.com/search?q='+encodeURIComponent(q+' '+EN[k])};
+const fl=(c,k)=>{const b=base['fl-'+c];if(b?.u?.[k])return b.u[k];if(b?.sku&&k!=='IL'&&k!=='GR')return`https://www.footlocker.${k.toLowerCase()}/en/product/~/${b.sku}.html`;return'https://www.google.com/search?q='+encodeURIComponent(`site:footlocker.${k==='IL'?'co.il':k.toLowerCase()} ${c}`)};
+const url=(s,c,k)=>s==='fl'?fl(c,k):s==='nike'?`https://www.nike.com/${k.toLowerCase()}/en/t/-/${c}`:s==='adi'?(k==='IL'?`https://www.adidas.co.il/he/-/${c}.html`:`https://www.adidas.${k.toLowerCase()}/en/-/${c}.html`):s==='x'?(it=>swap(it.link,k,it.brand+' '+art(s,c)))(get('x-'+c)):s==='zara'?`https://www.zara.com/${loc.zara[k]}/en/-p${c}.html`:s==='hm'?`https://www2.hm.com/${loc.hm[k]}/productpage.${c}.html`:`https://www.massimodutti.com/${loc.md[k]}/-l${c}`;
+const art=(s,c)=>s==='x'?c.split('_')[1]:s==='hm'||SH.has(s)?c:c.replace(/^0/,'').slice(0,4)+'/'+c.slice(-3);
+const D='stroke="#161511" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+const P={
+coat:`<path fill="#c9a26b" ${D} d="M26 8 14 14 5 52l9 3 4-16-3 49h42l-3-49 4 16 9-3-9-38-12-6-10 9z"/><path fill="#a98350" ${D} d="M26 8l10 9 10-9 4 10-14 16-14-16zM17 44h38v7H17z"/><path fill="none" ${D} d="M36 34v10M36 51v37M42 60h.1M42 70h.1"/>`,
+jeans:`<path fill="#66686e" ${D} d="M16 8h40l6 80H42L36 36l-6 52H10z"/><path fill="none" ${D} d="M15 17h42M36 17v19M17 18c1 8 6 9 11 8M55 18c-1 8-6 9-11 8"/>`,
+knit:`<path fill="#7b3f4a" ${D} d="M26 14 14 20 4 66l10 3 5-22v37h34V47l5 22 10-3-10-46-12-6c-3 6-17 6-20 0z"/><path fill="none" stroke="#fff" stroke-width="4" d="M20 38h32M20 50h32M20 62h32"/><path fill="none" ${D} d="M19 77h34M26 14c3 6 17 6 20 0"/>`,
+tee:`<path fill="#b9b9b4" ${D} d="M26 16 13 21 3 42l12 6 4-7v43h34V41l4 7 12-6-10-21-13-5c-3 7-17 7-20 0z"/>`,
+hoodie:`<path fill="#3a3a38" ${D} d="M24 20 13 26 4 68l10 3 5-22v35h34V49l5 22 10-3-9-42-11-6z"/><path fill="#5a5a56" ${D} d="M22 22C20 6 52 6 50 22 46 34 26 34 22 22zM25 62h22l4 14H21z"/><path fill="none" stroke="#fff" stroke-width="2" d="M31 32v12M41 32v12"/>`,
+shirt:`<path fill="#7d7a70" ${D} d="M26 12 13 18 4 64l10 3 5-22v40h34V45l5 22 10-3-9-46-13-6-10 8z"/><path fill="#98958a" ${D} d="M26 12l10 8-7 9-8-12zM46 12l-10 8 7 9 8-12zM22 38h10v10H22zM40 38h10v10H40z"/><path fill="none" ${D} d="M36 20v65"/>`};
+P.shoe=`<path fill="#e9e7df" ${D} d="M4 36c5 5 13 5 19-3l5-6 17 15c5 4 12 5 18 7 5 2 7 6 6 12H4z"/><path fill="#fff" ${D} d="M3 59h67v9H5z"/><path fill="#161511" d="M21 53c8 1 17-3 22-10l3 3C40 55 30 59 20 58z"/><path ${D} d="m31 38 6-5M37 43l6-5M6 45h12"/>`;
+P.other=`<path fill="#ffd21f" ${D} d="M36 8 60 28v56H12V28z"/><circle cx="36" cy="28" r="5" fill="#fff" ${D}/><path ${D} d="M24 50h24M24 62h16"/>`;
+const pic=t=>`<span class="pic"><svg viewBox="0 0 72 96" aria-hidden="true">${P[t]||P.other}</svg></span>`;
+
+const heart=on=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4 12.6a5 5 0 0 1 7-7.2l1 1 1-1a5 5 0 0 1 7 7.2z" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+let fav=load('pc-fav',{});
+const favs=()=>Object.keys(fav).filter(k=>KEY.test(k)&&(base[k]||mine[k]));
+const toggle=k=>{if(fav[k])delete fav[k];else{fav[k]={t:Date.now()};if(!base[k]&&!mine[k]){const i=get(k);mine[k]={name:i.name,brand:i.brand,link:i.link,p:{}};save('pc-items',mine)}}save('pc-fav',fav);cat()};
+let mine=load('pc-items',{}),bars=load('pc-bars',{}),rates={...PRICES.rates},full=false,shop='all',tab='cat',cur=null,pend=null,pshop='zara';
+const own=load('pc-rates',null);if(own)rates={...rates,...own,date:'вручную'};
+const base={};for(const i of PRICES.items)base[i.shop+'-'+i.code]=i;
+const KEY=/^(zara|md)-\d{8}$|^hm-\d{10}$|^(fl|nike|adi)-[A-Z0-9]{5,10}(-\d{3})?$|^x-[a-z0-9]+_[A-Za-z0-9]+$/;
+const get=k=>{const b=base[k],m=mine[k],s=k.slice(0,k.indexOf('-')),c=k.slice(s.length+1);const brand=s==='x'?m?.brand||b?.brand||BR[c.split('_')[0]]||c.split('_')[0]:S[s];return{shop:s,code:c,brand,link:m?.link||b?.link,type:b?.type||(SH.has(s)?'shoe':'other'),name:m?.name||b?.name||`${brand} ${art(s,c)}`,p:{...b?.p,...m?.p}}};
+const keys=()=>[...Object.keys(mine).filter(k=>!base[k]&&KEY.test(k)),...Object.keys(base)];
+const num=(n,d)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=(n,c)=>c==='ILS'?num(n,n%1?2:0)+' ₪':c==='HUF'?num(n,0)+' Ft':num(n,n%1?2:0)+' €';
+const pr=(it,k)=>it.p[k]?it.p[k][full?0:1]:null;
+const cu=(it,k)=>it.p[k]?.[3]||(it.shop==='nike'&&k==='HU'?'EUR':C[k][2]);
+const ils=(it,k)=>{const v=pr(it,k),c=cu(it,k);return v==null?null:c==='ILS'?v:v*rates[c]};
+const best=it=>AB.filter(k=>ils(it,k)!=null).sort((a,b)=>ils(it,a)-ils(it,b))[0];
+const pct=(a,b)=>Math.round(Math.abs(a-b)/b*100);
+
+function cat(){
+  $('fs').innerHTML=[['all','Все'],['fav','Сохранённые'+(favs().length?' '+favs().length:'')],...Object.entries(S)].map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===shop}">${esc(n)}</button>`).join('');
+  trip();
+  $('grid').innerHTML=(shop==='fav'?favs():keys().filter(k=>shop==='all'||k.startsWith(shop+'-'))).map(k=>{
+    const it=get(k),i=ils(it,'IL'),b=best(it),v=b&&ils(it,b),q=it.p.IL;
+    return `<div class="cell ${shop==='fav'&&fav[k]?.done?'done':''}"><button class="card" data-k="${k}">${pic(it.type)}<span><small>${esc(it.brand)}</small><b>${esc(it.name)}</b><span class="il">${i==null?'Цена не записана':money(i,'ILS')}</span> ${!full&&q&&q[0]>q[1]?`<s>${money(q[0],'ILS')}</s>`:''}<br>${i!=null&&b?(v<i?`<span class="tag">−${pct(v,i)}% ${C[b][1]}</span>`:'<small>В Израиле дешевле всего</small>'):''}</span></button><button class="h" data-h="${k}" aria-pressed="${!!fav[k]}" aria-label="Сохранить: ${esc(it.name)}">${heart(fav[k])}</button>${shop==='fav'?`<button class="dn" data-n="${k}" aria-pressed="${!!fav[k]?.done}">Куплено</button>`:''}</div>`}).join('');
+}
+function trip(){
+  const el=$('trip');el.hidden=shop!=='fav';if(el.hidden)return;
+  const l=favs().filter(k=>!fav[k].done).map(get);
+  if(!favs().length){el.innerHTML='<p>Пока пусто. Нажми на сердечко у вещи, и она появится здесь. В поездке откроешь список и сразу попадёшь на её страницу в местном магазине.</p>';return}
+  const t=AB.map(k=>{const a=l.filter(i=>ils(i,k)!=null&&ils(i,'IL')!=null);return{k,n:a.length,s:a.reduce((x,i)=>x+ils(i,'IL')-ils(i,k),0)}});
+  el.innerHTML=`<h2>Если купить всё в одной стране</h2><div class="tt">${t.map(x=>`<div><b>${C[x.k][0]}</b><strong class="${x.s<0?'up':''}">${x.n?(x.s<0?'дороже на ':'−')+num(Math.abs(x.s),0)+' ₪':'нет цен'}</strong><small>цены есть на ${x.n} из ${l.length}</small></div>`).join('')}</div><div class="row"><button id="copy">Скопировать список</button></div>`;
+}
+async function copy(){
+  const t=favs().filter(k=>!fav[k].done).map(k=>{const i=get(k),b=best(i);return`${i.brand}: ${i.name}, артикул ${art(i.shop,i.code)}\nИзраиль: ${ils(i,'IL')==null?'нет цены':money(ils(i,'IL'),'ILS')}\n`+AB.map(c=>`${C[c][0]}: ${ils(i,c)==null?'нет цены':money(pr(i,c),cu(i,c))+' (≈ '+num(ils(i,c),0)+' ₪)'} ${url(i.shop,i.code,c)}`).join('\n')}).join('\n\n');
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано'}catch{$('copy').textContent='Не получилось скопировать'}
+}
+function show(k){
+  cur=k;const it=get(k),i=ils(it,'IL'),b=best(it),v=b&&ils(it,b);
+  const max=Math.max(...Object.keys(C).map(c=>ils(it,c)||0),1),miss=!it.p.IL||!b;
+  const line=c=>{const u=url(it.shop,it.code,c),x=ils(it,c),q=it.p[c],d=x!=null&&i!=null&&c!=='IL'?x-i:null;
+    return `<div class="c ${c==='IL'?'ilr':c===b?'best':''}"><div class="l"><b>${C[c][0]}</b><span>${x==null?'нет цены':c==='IL'?money(x,'ILS'):'≈ '+num(x,0)+' ₪'}</span></div>`+
+    (x==null?'':`<div class="bar"><i style="width:${x/max*100}%"></i></div>`)+
+    `<div class="l"><span class="s">${x==null||c==='IL'?'':money(pr(it,c),cu(it,c))}${!full&&q&&q[0]>q[1]?` <s>${money(q[0],cu(it,c))}</s>`:''}${q?.[2]?` · цена от ${esc(q[2])}`:''}</span><span class="${d>0?'up':''}">${d==null?'':Math.abs(d)<1?'столько же':(d<0?'дешевле на ':'дороже на ')+num(Math.abs(d),0)+' ₪, '+pct(x,i)+'%'}</span></div>`+
+    `<a href="${esc(u)}" target="_blank" rel="noopener">${u.includes('google.')?'Искать':'Открыть'} ${C[c][1]}</a></div>`};
+  $('di').innerHTML=`<div class="top"><div><span class="s">${esc(it.brand)}, артикул ${art(it.shop,it.code)}</span><h2 id="dt">${esc(it.name)}</h2></div><button id="x" aria-label="Закрыть">×</button></div>
+  <div class="row"><button id="sv" aria-pressed="${!!fav[k]}" style="gap:8px">${heart(fav[k])}${fav[k]?'Сохранено':'Сохранить'}</button><button data-f="0" aria-pressed="${!full}">Цена сейчас</button><button data-f="1" aria-pressed="${full}">Без скидок</button></div>
+  <div class="verdict">${miss?'<strong>Цен пока нет</strong>Открой товар по ссылкам ниже и впиши цены. Разницу посчитаю сразу.':v<i?`<strong>Дешевле всего ${C[b][1]}: −${pct(v,i)}%</strong>Экономия ${num(i-v,0)} ₪ с одной вещи.`:'<strong>Дешевле всего в Израиле</strong>За границей эта вещь не выгоднее.'}</div>
+  ${['IL',...AB].map(line).join('')}
+  <details ${miss?'open':''}><summary>Вписать свои цены</summary><form id="ef"><label>Название<input id="e-name" value="${esc(it.name)}" maxlength="80"></label><div class="two" style="margin:10px 0">${Object.keys(C).map(c=>`<label>${C[c][0]}, ${{ILS:'₪',EUR:'€',HUF:'Ft'}[cu(it,c)]}<input id="e-${c}" inputmode="decimal" value="${it.p[c]?String(it.p[c][1]).replace('.',','):''}"></label>`).join('')}</div><div class="row"><button>Сохранить</button>${mine[k]?`<button type="button" id="del">${base[k]?'Вернуть цены каталога':'Удалить вещь'}</button>`:''}</div></form></details>`;
+  if(!$('d').open)$('d').showModal();
+}
+const go=k=>{say('');$('ask').hidden=true;location.hash===('#'+k)?show(k):location.hash=k};
+const route=()=>{const k=location.hash.slice(1);if(KEY.test(k))show(k);else if($('d').open)$('d').close()};
+const say=t=>$('msg').textContent=t;
+const toN=s=>{s=String(s).replace(/[\s\u00a0₪€]|Ft/gi,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=parseFloat(s);return n>0&&isFinite(n)?n:null};
+
+function parse(t,s){
+  t=t.trim();let m;
+  if(m=t.match(/zara\.com\S*?-p(\d{8})/i))return'zara-'+m[1];
+  if(m=t.match(/massimodutti\.\S*?-l(\d{8})/i))return'md-'+m[1];
+  if(m=t.match(/hm\.com\S*?productpage\.(\d{10})/i))return'hm-'+m[1];
+  if(/footlocker\./i.test(t)){const b=PRICES.items.find(i=>i.shop==='fl'&&(i.sku&&t.includes(i.sku)||Object.values(i.u).some(x=>t.toLowerCase().includes(x.split('/').filter(Boolean).pop()+(x.endsWith('/')?'/':'')))));return b?'fl-'+b.code:{fl:1}}
+  if(m=t.match(/nike\.com\S*?\/([A-Z0-9]{6}-\d{3})\b/i))return'nike-'+m[1].toUpperCase();
+  if(m=t.match(/adidas\.\S*?\/([A-Z0-9]{6})\.html/i))return'adi-'+m[1].toUpperCase();
+  if(m=t.match(/https:\/\/\S+/i)){try{
+    const u=new URL(m[0]),b=u.hostname.replace(/^(www\d?|shop|m|il)\./,'').split('.')[0].toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(/^(zara|massimodutti|hm|nike|adidas)$/.test(b))return null;
+    const c=(u.pathname.match(/\/p\/(?:.*?[/_])?(\d{8,9})(?=\/|$|\.)/)||u.pathname.match(/-l(\d{8})/)||u.pathname.match(/c\d*p(\d+)/)||[])[1]||(u.pathname.match(/[A-Za-z0-9]*\d[A-Za-z0-9]{3,}/g)||[]).pop();
+    if(!c||u.pathname.length<4)return null;
+    const k='x-'+b+'_'+c;if(!base[k]&&!mine[k]){const brand=BR[b]||b[0].toUpperCase()+b.slice(1);mine[k]={brand,name:brand+' '+c,link:u.origin+u.pathname,p:{}}}return k}catch{return null}}
+  if(/https?:|\.com/i.test(t))return null;
+  const f=t.toUpperCase().replace(/\s+/g,'-');
+  if(KEY.test('fl-'+f)&&/\d/.test(f)&&(/[A-Z]/.test(f)||/^\d{6}-\d{3}$/.test(f))&&(!s||SH.has(s))){if(s)return s+'-'+f;const h=['fl','nike','adi'].filter(x=>base[x+'-'+f]||mine[x+'-'+f]);return h.length===1?h[0]+'-'+f:{c:f,s:'fl'}}
+  if(SH.has(s))return null;
+  const g=t.replace(/[\s.-]/g,'');
+  if(/^\d{10}$/.test(g)&&(!s||s==='hm'))return'hm-'+g;
+  if(m=g.match(/^0?(\d{4})\/(\d{3})(\/\d{1,3})?$/)||g.match(/^0(\d{4})(\d{3})$/)||g.match(/^(\d{4})(\d{3})$/)){
+    const c='0'+m[1]+m[2];if(s&&s!=='hm')return s+'-'+c;
+    const h=['zara-'+c,'md-'+c].filter(k=>base[k]||mine[k]);return h.length===1?h[0]:s?null:{c:m[1]+'/'+m[2]};
+  }
+  return null;
+}
+function ask(text,val,bar){pend=bar||null;$('ask').hidden=false;$('askt').textContent=text;$('art').value=val||'';shops();$('art').focus()}
+function shops(){$('shops').innerHTML=Object.entries(S).filter(([k])=>k!=='x').map(([k,n])=>`<button type="button" data-p="${k}" aria-pressed="${k===pshop}">${esc(n)}</button>`).join('')}
+function tryText(t){const r=parse(t);$('ask').hidden=true;if(typeof r==='string')return go(r);if(r?.fl){say('');pshop='fl';return ask('Впиши код модели со страницы или с коробки, например CW2288-111.')}if(r){say('');pshop=r.s||'zara';return ask('В каком магазине смотрим?',r.c)}say('Не нашёл здесь товара. Нужна ссылка на страницу самой вещи или артикул с бирки.')}
+function scanned(t){
+  stop();const g=t.replace(/\D/g,'');
+  if(bars[t])return go(bars[t]);
+  const u=parse(t);if(typeof u==='string'&&/https?:/i.test(t))return go(u);
+  const hit=keys().find(k=>g.includes(k.slice(k.indexOf('-')+1)));if(hit){bars[t]=hit;save('pc-bars',bars);return go(hit)}
+  say('Штрихкод прочитан: '+t);
+  ask('Такого штрихкода в базе ещё нет. Введи артикул с этой же бирки один раз, потом вещь откроется сразу по скану.','',t);
+}
+let stream=null,timer=0;
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const mf=new ZXing.MultiFormatReader();mf.setHints(new Map([[ZXing.DecodeHintType.TRY_HARDER,true]]));
+// пробуем кадр целиком, его середину и поворот на 90°
+function decode(src,w,h){
+  for(const [z,turn] of [[1,0],[.6,0],[1,1]]){
+    const sw=w*z,sh=h*z,k=Math.min(1,1280/Math.max(sw,sh)),dw=Math.round(sw*k),dh=Math.round(sh*k);
+    cv.width=turn?dh:dw;cv.height=turn?dw:dh;
+    if(turn){cx.translate(dh,0);cx.rotate(Math.PI/2)}
+    cx.drawImage(src,(w-sw)/2,(h-sh)/2,sw,sh,0,0,dw,dh);
+    const l=new ZXing.HTMLCanvasElementLuminanceSource(cv);
+    for(const B of [ZXing.HybridBinarizer,ZXing.GlobalHistogramBinarizer])try{return mf.decodeWithState(new ZXing.BinaryBitmap(new B(l))).getText()}catch{}
+  }
+  return null;
+}
+function stop(){clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;$('v').srcObject=null;$('v').hidden=true;$('cam').textContent='Включить камеру'}
+async function cam(){
+  if(stream){stop();return say('')}
+  $('ask').hidden=true;const v=$('v');
+  try{
+    const s=stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}});
+    v.srcObject=s;v.hidden=false;$('cam').textContent='Выключить камеру';say('Наведи на штрихкод на бирке');await v.play();
+    const tick=()=>{if(stream!==s)return;const t=v.videoWidth&&decode(v,v.videoWidth,v.videoHeight);if(t)scanned(t);else timer=setTimeout(tick,150)};tick();
+  }catch{stop();say('Камера здесь недоступна. Сделай фото штрихкода кнопкой рядом или вставь ссылку.')}
+}
+async function photo(f){
+  stop();say('Читаю фото…');const u=URL.createObjectURL(f),i=new Image();
+  try{i.src=u;await i.decode();const t=decode(i,i.naturalWidth,i.naturalHeight);if(t)scanned(t);else say('Штрихкод на фото не читается. Сними ближе и ровнее, без бликов.')}catch{say('Это фото не открылось. Попробуй другое.')}finally{URL.revokeObjectURL(u);$('ph').value=''}
+}
+function setTab(t){tab=t;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.t===t);$('p-link').hidden=t!=='link';$('p-scan').hidden=t!=='scan';$('ask').hidden=true;say('');if(t!=='scan')stop()}
+function note(){$('note').textContent=`Цены каталога сняты с сайтов магазинов ${PRICES.checked}, более старые подписаны. Скидки в странах начинаются в разное время, поэтому есть переключатель «Без скидок». Курс: 1 € = ${num(rates.EUR,2)} ₪, 100 Ft = ${num(rates.HUF*100,2)} ₪ (${rates.date}).`;$('rE').value=num(rates.EUR,4);$('rH').value=num(rates.HUF*100,4)}
+
+$('tabs').onclick=e=>e.target.dataset.t&&setTab(e.target.dataset.t);
+$('fs').onclick=e=>{if(e.target.dataset.s){shop=e.target.dataset.s;cat()}};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,h,n}=b.dataset;if(k)go(k);else if(h)toggle(h);else if(n){fav[n].done=!fav[n].done;save('pc-fav',fav);cat()}};
+$('trip').onclick=e=>e.target.id==='copy'&&copy();
+$('lf').onsubmit=e=>{e.preventDefault();tryText($('link').value)};
+$('link').addEventListener('paste',()=>setTimeout(()=>{if(typeof parse($('link').value)==='string')tryText($('link').value)}));
+$('shops').onclick=e=>{if(e.target.dataset.p){pshop=e.target.dataset.p;shops()}};
+$('ask').onsubmit=e=>{e.preventDefault();const k=parse($('art').value,pshop);if(typeof k!=='string')return say(SH.has(pshop)?'Код модели выглядит так: CW2288-111 или B75806.':pshop==='hm'?'У H&M артикул из 10 цифр, например 0685816053.':'Артикул выглядит так: 3046/317.');if(pend){bars[pend]=k;save('pc-bars',bars)}go(k)};
+$('cam').onclick=cam;$('ph').onchange=e=>e.target.files[0]&&photo(e.target.files[0]);
+$('d').onclick=e=>{const t=e.target;if(t.closest('#sv')){toggle(cur);show(cur)}else if(t===$('d')||t.id==='x')$('d').close();else if(t.dataset.f){full=t.dataset.f==='1';show(cur);cat()}else if(t.id==='del'){delete mine[cur];save('pc-items',mine);if(!base[cur]){delete fav[cur];save('pc-fav',fav)}cat();base[cur]?show(cur):$('d').close()}};
+$('d').onclose=()=>{if(!$('d').open&&location.hash==='#'+cur)history.replaceState(null,'',location.pathname+location.search)};
+$('di').onsubmit=e=>{e.preventDefault();const old=get(cur),p={},n=new Date(),dt=[n.getDate(),n.getMonth()+1,n.getFullYear()].map(x=>String(x).padStart(2,'0')).join('.');
+  for(const c in C){const v=toN($('e-'+c).value),o=old.p[c];if(v==null)p[c]=null;else if(!o||o[1]!==v)p[c]=[v,v,dt,cu(old,c)];else p[c]=o}
+  mine[cur]={...mine[cur],name:$('e-name').value.trim()||old.name,p};save('pc-items',mine);cat();show(cur)};
+for(const [i,c,q] of[['rE','EUR',1],['rH','HUF',100]])$(i).onchange=()=>{const v=toN($(i).value);if(v){rates[c]=v/q;rates.date='вручную';save('pc-rates',{EUR:rates.EUR,HUF:rates.HUF})}note();cat()};
+addEventListener('hashchange',route);
+setTab('cat');cat();note();route();
+// свежий курс ЕЦБ; где сеть закрыта, остаётся курс из prices.js
+if(!own)fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=ILS,HUF').then(r=>r.json()).then(j=>{const e=+j.rates.ILS,h=+j.rates.HUF;if(e>0&&h>0){rates={EUR:e,HUF:e/h,date:String(j.date).split('-').reverse().join('.')};note();cat();if($('d').open&&!$('di').contains(document.activeElement))show(cur)}}).catch(()=>{});
+}
+</script></body></html>
