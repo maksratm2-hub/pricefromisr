@@ -76,11 +76,12 @@ footer{background:var(--card)}footer .w{padding-block:24px 36px}footer p{max-wid
 <div class="row" style="margin-bottom:16px"><a class="b" href="https://www.zara.com/il/" target="_blank" rel="noopener">Zara</a><a class="b" href="https://www2.hm.com/hw_il/index.html" target="_blank" rel="noopener">H&amp;M</a><a class="b" href="https://www.massimodutti.com/il/" target="_blank" rel="noopener">Massimo Dutti</a><a class="b" href="https://footlocker.co.il/" target="_blank" rel="noopener">Foot Locker</a><a class="b" href="https://www.nike.com/il/" target="_blank" rel="noopener">Nike</a><a class="b" href="https://www.adidas.co.il/" target="_blank" rel="noopener">adidas</a></div>
 <p class="s" id="note"></p>
 <h2 id="set" style="margin-top:24px">Настройки</h2>
-<details open><summary>С какими странами сравнивать</summary><div class="row" id="cs"></div><p class="s" id="cn" style="margin-top:10px">Каждая страна добавляет один платный запрос при автозагрузке.</p></details>
+<details open><summary>С какими странами сравнивать</summary><div class="row" id="cs"></div><p class="s" id="cn" style="margin-top:10px">Чем больше стран, тем дольше загрузка. Если магазин отвечает только через API, каждая страна это ещё один платный запрос.</p></details>
 <details id="kd"><summary>Автозагрузка цен и фото</summary><form class="keys" id="kf" autocomplete="off">
-<p>Вставь ключ, и по ссылке на товар цены и фото загрузятся сами. Ключи хранятся только в этом браузере.</p>
-<label>Ключ Apify: Zara, Massimo Dutti, Pull&amp;Bear, Bershka, Stradivarius<input id="k-apify" type="password" autocomplete="off" placeholder="Personal API token"></label>
-<label>Ключ ReefAPI: H&amp;M и Nike<input id="k-reef" type="password" autocomplete="off" placeholder="API key"></label>
+<p>По ссылке на товар цены и фото загружаются сами: сначала через твой сервер, а если магазин его не пустил, то через API. Можно заполнить только одно. Всё хранится только в этом браузере.</p>
+<label>1. Адрес своего сервера<input id="k-server" type="password" autocomplete="off" placeholder="https://…/#пароль"></label>
+<label>2. Ключ Apify, запасной: Zara, Massimo Dutti, Pull&amp;Bear, Bershka, Stradivarius<input id="k-apify" type="password" autocomplete="off" placeholder="Personal API token"></label>
+<label>3. Ключ ReefAPI, запасной: H&amp;M и Nike<input id="k-reef" type="password" autocomplete="off" placeholder="API key"></label>
 <div class="row"><button>Сохранить и проверить</button></div><p class="warn" id="ks" role="status"></p></form></details>
 <details><summary>Курс валют</summary><div class="two"><label>1 евро в шекелях<input id="rE" inputmode="decimal"></label><label id="rHl">100 форинтов в шекелях<input id="rH" inputmode="decimal"></label></div><div class="row" style="margin-top:10px"><button type="button" id="rr">Вернуть курс ЕЦБ</button></div><p class="warn" id="rs" role="status"></p></details>
 </div></footer>
@@ -153,7 +154,8 @@ async function copy(){
   const t=favs().filter(k=>!fav[k].done).map(k=>{const i=get(k),b=best(i);return`${i.brand}: ${i.name}, артикул ${art(i.shop,i.code)}\nИзраиль: ${ils(i,'IL')==null?'нет цены':money(ils(i,'IL'),'ILS')}\n`+AB.map(c=>`${C[c][0]}: ${ils(i,c)==null?'нет цены':money(pr(i,c),cu(i,c))+' (≈ '+num(ils(i,c),0)+' ₪)'} ${url(i.shop,i.code,c)}`).join('\n')}).join('\n\n');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано'}catch{$('copy').textContent='Не получилось скопировать'}
 }
-// --- Автозагрузка: Apify (магазины Inditex) и ReefAPI (H&M, Nike). Ключи лежат только в этом браузере.
+// --- Автозагрузка: сначала свой сервер (папка server), если он не смог, то Apify (магазины Inditex) или ReefAPI (H&M, Nike).
+// Адрес сервера и ключи лежат только в этом браузере.
 const links={},job={};let keysv=load('pc-keys',{});
 const IND={zara:'zara',md:'massimodutti',bershka:'bershka',pullandbear:'pullandbear',stradivarius:'stradivarius',oysho:'oysho',zarahome:'zarahome'};
 const prov=it=>{const b=IND[it.shop==='x'?it.code.split('_')[0]:it.shop];return b?['apify',b]:it.shop==='hm'||it.shop==='nike'?['reef',it.shop]:null};
@@ -181,10 +183,28 @@ function read(o,it){
   let img=pick(v,'image')||pick(o,'main_image','image')||[].concat(o.images||[])[0];if(img&&typeof img==='object')img=img.url||img.src;
   return{name:pick(o,'name_en','name','title'),img:typeof img==='string'?img.replace(/^\/\//,'https://'):null,now,was:was>now?was:now,cur};
 }
-async function one(it,c,[p,b]){
+// адрес сервера вида https://имя/#пароль
+const srv=()=>{try{const u=new URL(keysv.server);return u.protocol==='https:'&&u.hash.length>1?{o:u.origin,k:u.hash.slice(1)}:null}catch{return null}};
+const auto=it=>{const p=prov(it);return{s:srv(),a:p&&keysv[p[0]]?p:null}};
+const SW={blocked:'магазин не пустил сервер',missing:'нет в этой стране',wrong:'открылась другая вещь',noprice:'цены на странице нет',slow:'магазин не ответил',down:'сервер не открыл магазин',badurl:'нет прямой ссылки на эту страну',key:'сервер не принял пароль',often:'слишком много запросов сразу'};
+const linkFor=(it,c)=>{const l=links[it.shop+'-'+it.code]||it.link;return l?swap(l,c,'',true):url(it.shop,it.code,c)};
+async function own1(it,c,s,fresh){
+  const u=linkFor(it,c);if(u.includes('google.com/search'))throw'badurl';
+  const q=new URLSearchParams({u,c,code:it.shop==='x'?it.code.split('_')[1]:it.code});if(fresh)q.set('fresh','1');
+  let j;try{j=await(await fetch(s.o+'/price?'+q,{headers:{'X-Key':s.k},signal:AbortSignal.timeout(90000)})).json()}catch{throw'off'}
+  if(j.error)throw j.error;if(!(j.now>0))throw'noprice';
+  return{name:j.name,img:j.img||null,now:j.now,was:j.was||j.now,cur:j.cur,nowas:!j.was,by:'свой сервер'};
+}
+// нет товара в стране: платный запрос не поможет. Во всех остальных случаях идём в API
+async function one(it,c,{s,a},fresh){
+  let e1='';
+  if(s)try{return await own1(it,c,s,fresh)}catch(e){e1=e==='off'?'свой сервер не отвечает':SW[e]||'свой сервер не смог';if(e==='missing'||!a)throw e1}
+  try{return{...await api(it,c,a),by:'API'}}catch(e){throw (e1?e1+', API: ':'')+(typeof e==='string'?e:'не получилось прочитать ответ')}
+}
+async function api(it,c,[p,b]){
   let j;
   if(p==='apify'){
-    const link=links[it.shop+'-'+it.code]||it.link,u=link?swap(link,c,'',true):url(it.shop,it.code,c);
+    const u=linkFor(it,c);
     j=await call('https://api.apify.com/v2/acts/sian.agency~inditex-product-scraper/run-sync-get-dataset-items?timeout=120&maxTotalChargeUsd=0.1',{authorization:'Bearer '+keysv.apify},{brands:[b],mode:'detail',country:c,productUrls:[u],maxItems:1});
     j=Array.isArray(j)?j[0]:null;
   }else{
@@ -197,11 +217,11 @@ async function one(it,c,[p,b]){
   return x;
 }
 const busy=k=>job[k]&&Object.values(job[k]).includes('…');
-async function pull(k){
-  const it=get(k),p=prov(it);if(!p||!keysv[p[0]]||busy(k))return;
+async function pull(k,fresh){
+  const it=get(k),p=auto(it);if(!p.s&&!p.a||busy(k))return;
   job[k]={};for(const c of CO())job[k][c]='…';repaint(k);
   await Promise.all(CO().map(async c=>{
-    try{const x=await one(it,c,p),m=mine[k]=mine[k]||{p:{}};m.p={...m.p,[c]:[x.was,x.now,today(),x.cur||cu(it,c)]};
+    try{const x=await one(it,c,p,fresh),m=mine[k]=mine[k]||{p:{}};m.p={...m.p,[c]:[x.was,x.now,today(),x.cur||cu(it,c),x.by,x.nowas?1:0]};
       if(it.shop==='x')m.brand=it.brand;if(links[k])m.link=links[k];if(x.img)m.img=(!m.img||c==='IL')?x.img:m.img;
       if(x.name&&!base[k]&&!m.named&&(!m.auto||c==='AT')){m.name=String(x.name).slice(0,80);m.auto=1}
       save('pc-items',mine);delete job[k][c]}
@@ -212,17 +232,17 @@ async function pull(k){
 const repaint=k=>{if(cur===k&&$('d').open&&!(document.activeElement?.closest?.('#ef')))show(k,1)};
 function show(k,again){
   cur=k;const it=get(k),i=ils(it,'IL'),b=best(it),v=b&&ils(it,b);
-  const max=Math.max(...CO().map(c=>ils(it,c)||0),1),miss=!it.p.IL||!b,pv=prov(it),on=pv&&keysv[pv[0]],wait=busy(k);
+  const max=Math.max(...CO().map(c=>ils(it,c)||0),1),miss=!it.p.IL||!b,au=auto(it),on=au.s||au.a,wait=busy(k);
   const line=c=>{const u=url(it.shop,it.code,c),x=ils(it,c),q=it.p[c],d=x!=null&&i!=null&&c!=='IL'?x-i:null;
     return `<div class="c ${c==='IL'?'ilr':c===b?'best':''}"><div class="l"><b>${C[c][0]}</b><span>${job[k]?.[c]==='…'?'<span class="load">загружаю…</span>':x==null?'нет цены':c==='IL'?money(x,'ILS'):'≈ '+num(x,0)+' ₪'}</span></div>`+
     (job[k]?.[c]&&job[k][c]!=='…'?`<div class="s">Не загрузилось: ${esc(job[k][c])}</div>`:'')+
     (x==null?'':`<div class="bar"><i style="width:${x/max*100}%"></i></div>`)+
-    `<div class="l"><span class="s">${x==null||c==='IL'?'':money(pr(it,c),cu(it,c))}${!full&&q&&q[0]>q[1]?` <s>${money(q[0],cu(it,c))}</s>`:''}${q?.[2]?` · цена от ${esc(q[2])}`:''}</span><span class="${d>0?'up':''}">${d==null?'':Math.abs(d)<1?'столько же':(d<0?'дешевле на ':'дороже на ')+num(Math.abs(d),0)+' ₪, '+pct(x,i)+'%'}</span></div>`+
+    `<div class="l"><span class="s">${x==null||c==='IL'?'':money(pr(it,c),cu(it,c))}${!full&&q&&q[0]>q[1]?` <s>${money(q[0],cu(it,c))}</s>`:''}${q?.[2]?` · цена от ${esc(q[2])}${q[4]?', '+esc(q[4]):''}`:''}${full&&q?.[5]?' · обычную цену магазин не показал':''}</span><span class="${d>0?'up':''}">${d==null?'':Math.abs(d)<1?'столько же':(d<0?'дешевле на ':'дороже на ')+num(Math.abs(d),0)+' ₪, '+pct(x,i)+'%'}</span></div>`+
     `<a href="${esc(u)}" target="_blank" rel="noopener">${u.includes('google.')?'Искать':'Открыть'} ${C[c][1]}</a></div>`};
   $('di').innerHTML=`<div class="top"><div><span class="s">${esc(it.brand)}, артикул ${art(it.shop,it.code)}</span><h2 id="dt">${esc(it.name)}</h2></div><button id="x" aria-label="Закрыть">×</button></div>
   ${it.img?pic(it,1):''}
   <div class="row"><button id="sv" aria-pressed="${!!fav[k]}" style="gap:8px">${heart(fav[k])}${fav[k]?'Сохранено':'Сохранить'}</button><button data-f="0" aria-pressed="${!full}">Цена сейчас</button><button data-f="1" aria-pressed="${full}">Без скидок</button>${on?`<button id="up" ${wait?'disabled':''}>${wait?'Загружаю…':'Обновить цены и фото'}</button>`:''}</div>
-  ${pv&&!on?`<p class="warn">Цены и фото загрузятся сами, если в настройках внизу страницы добавить ключ ${pv[0]==='apify'?'Apify':'ReefAPI'}.</p>`:''}
+  ${!on?'<p class="warn">Цены и фото загрузятся сами, если в настройках внизу страницы указать свой сервер или ключ API.</p>':''}
   <div class="verdict">${wait&&miss?'<strong>Загружаю цены</strong>Обычно это занимает до минуты. Страницу не закрывай.':miss?'<strong>Не хватает цен</strong>Открой товар по ссылкам ниже и впиши цены. Разницу посчитаю сразу.':v<i?`<strong>${AB.length>1?`Дешевле всего ${C[b][1]}: −${pct(v,i)}%`:`${C[b][1][0].toUpperCase()+C[b][1].slice(1)} дешевле на ${pct(v,i)}%`}</strong>Экономия ${num(i-v,0)} ₪ с одной вещи.`:'<strong>В Израиле не дороже</strong>За границей эта вещь не выгоднее.'}</div>
   ${['IL',...AB].map(line).join('')}
   <details ${miss&&!wait&&!on?'open':''}><summary>Вписать свои цены</summary><form id="ef"><label>Название<input id="e-name" value="${esc(it.name)}" maxlength="80"></label><div class="two" style="margin:10px 0">${CO().map(c=>`<label>${C[c][0]}, ${{ILS:'₪',EUR:'€',HUF:'Ft'}[cu(it,c)]}<input id="e-${c}" inputmode="decimal" value="${it.p[c]?String(it.p[c][1]).replace('.',','):''}"></label>`).join('')}</div><div class="row"><button>Сохранить</button>${mine[k]?`<button type="button" id="del">${base[k]?'Вернуть цены каталога':'Удалить вещь'}</button>`:''}</div></form></details>`;
@@ -313,14 +333,14 @@ $('tabs').onclick=e=>e.target.dataset.t&&setTab(e.target.dataset.t);
 $('fs').onclick=e=>{if(e.target.dataset.s){shop=e.target.dataset.s;cat()}};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,h,n}=b.dataset;if(k)go(k);else if(h)toggle(h);else if(n){fav[n].done=!fav[n].done;save('pc-fav',fav);cat()}};
 $('tos').onclick=()=>$('set').scrollIntoView();
-$('cs').onclick=e=>{const c=e.target.dataset.c;if(!c)return;const n=AB.includes(c)?AB.filter(x=>x!==c):ALL.filter(x=>AB.includes(x)||x===c);if(!n.length){$('cn').textContent='Хотя бы одна страна должна остаться.';return}AB=n;save('pc-countries',AB);$('cn').textContent='Каждая страна добавляет один платный запрос при автозагрузке.';note();cat()};
+$('cs').onclick=e=>{const c=e.target.dataset.c;if(!c)return;const n=AB.includes(c)?AB.filter(x=>x!==c):ALL.filter(x=>AB.includes(x)||x===c);if(!n.length){$('cn').textContent='Хотя бы одна страна должна остаться.';return}AB=n;save('pc-countries',AB);$('cn').textContent='Чем больше стран, тем дольше загрузка. Если магазин отвечает только через API, каждая страна это ещё один платный запрос.';note();cat()};
 $('trip').onclick=e=>e.target.id==='copy'&&copy();
 $('lf').onsubmit=e=>{e.preventDefault();tryText($('link').value)};
 $('link').addEventListener('paste',()=>setTimeout(()=>{if(typeof parse($('link').value)==='string')tryText($('link').value)}));
 $('shops').onclick=e=>{if(e.target.dataset.p){pshop=e.target.dataset.p;shops()}};
 $('ask').onsubmit=e=>{e.preventDefault();const k=parse($('art').value,pshop);if(typeof k!=='string')return say(SH.has(pshop)?'Код модели выглядит так: CW2288-111 или B75806.':pshop==='hm'?'У H&M артикул из 10 цифр, например 0685816053.':'Артикул выглядит так: 3046/317.');if(pend){bars[pend]=k;save('pc-bars',bars)}go(k)};
 $('cam').onclick=cam;$('ph').onchange=e=>e.target.files[0]&&photo(e.target.files[0]);
-$('d').onclick=e=>{const t=e.target;if(t.id==='up')pull(cur);else if(t.closest('#sv')){toggle(cur);show(cur)}else if(t===$('d')||t.id==='x')$('d').close();else if(t.dataset.f){full=t.dataset.f==='1';show(cur);cat()}else if(t.id==='del'){delete mine[cur];save('pc-items',mine);if(!base[cur]){delete fav[cur];save('pc-fav',fav)}cat();base[cur]?show(cur):$('d').close()}};
+$('d').onclick=e=>{const t=e.target;if(t.id==='up')pull(cur,1);else if(t.closest('#sv')){toggle(cur);show(cur)}else if(t===$('d')||t.id==='x')$('d').close();else if(t.dataset.f){full=t.dataset.f==='1';show(cur);cat()}else if(t.id==='del'){delete mine[cur];save('pc-items',mine);if(!base[cur]){delete fav[cur];save('pc-fav',fav)}cat();base[cur]?show(cur):$('d').close()}};
 $('d').onclose=()=>{if(!$('d').open&&location.hash==='#'+cur)history.replaceState(null,'',location.pathname+location.search)};
 $('di').onsubmit=e=>{e.preventDefault();const old=get(cur),p={...mine[cur]?.p},dt=today();
   for(const c of CO()){const v=toN($('e-'+c).value,cu(old,c)),o=old.p[c];if(v==null)p[c]=null;else if(!o||o[1]!==v)p[c]=[v,v,dt,cu(old,c)];else p[c]=o}
@@ -328,13 +348,15 @@ $('di').onsubmit=e=>{e.preventDefault();const old=get(cur),p={...mine[cur]?.p},d
 for(const [i,c,q] of[['rE','EUR',1],['rH','HUF',100]])$(i).onchange=()=>{const v=parseFloat($(i).value.replace(/\s/g,'').replace(',','.'))/q;
   if(okRate(c,v)){rates[c]=own[c]=v;save('pc-rates',own);$('rs').textContent='Свой курс сохранён.'}else $('rs').textContent='Такой курс не похож на настоящий, оставил прежний.';note();cat()};
 $('rr').onclick=()=>{for(const c in own)delete own[c];save('pc-rates',own);Object.assign(rates,ecb);$('rs').textContent='Вернул курс ЕЦБ.';note();cat()};
-$('k-apify').value=keysv.apify||'';$('k-reef').value=keysv.reef||'';if(!keysv.apify&&!keysv.reef)$('kd').open=true;
-$('kf').onsubmit=async e=>{e.preventDefault();keysv={apify:$('k-apify').value.trim(),reef:$('k-reef').value.trim()};save('pc-keys',keysv);
-  if(!keysv.apify&&!keysv.reef){$('ks').textContent='Ключей нет, автозагрузка выключена.';return}
-  $('ks').textContent='Проверяю…';const o=[];
+$('k-apify').value=keysv.apify||'';$('k-reef').value=keysv.reef||'';$('k-server').value=keysv.server||'';if(!keysv.server&&!keysv.apify&&!keysv.reef)$('kd').open=true;
+$('kf').onsubmit=async e=>{e.preventDefault();keysv={server:$('k-server').value.trim(),apify:$('k-apify').value.trim(),reef:$('k-reef').value.trim()};save('pc-keys',keysv);
+  if(!keysv.server&&!keysv.apify&&!keysv.reef){$('ks').textContent='Поля пустые, автозагрузка выключена.';return}
+  $('ks').textContent='Проверяю…';const o=[],s=srv();
+  if(keysv.server&&!s)o.push('Сервер: адрес должен быть вида https://…/#пароль, скопируй его целиком.');
+  if(s)try{const q=await fetch(s.o+'/ping',{headers:{'X-Key':s.k},signal:AbortSignal.timeout(20000)});o.push(q.ok?'Сервер: работает.':q.status===401?'Сервер: пароль не подошёл.':'Сервер: ошибка '+q.status+'.')}catch{o.push('Сервер: не достучался.')}
   if(keysv.apify)try{const d=(await call('https://api.apify.com/v2/users/me/limits',{authorization:'Bearer '+keysv.apify}))?.data,a=d?.current?.monthlyUsageUsd,b=d?.limits?.maxMonthlyUsageUsd;o.push('Apify: ключ работает'+(a!=null&&b!=null?`, потрачено $${num(+a,2)} из $${num(+b,2)}`:'')+'.')}catch(x){o.push('Apify: '+x+'.')}
   if(keysv.reef)try{await call('https://api.reefapi.com/nike/v1/product/detail',{'x-api-key':keysv.reef},{style_color:'CW2288-111',country:'il'});o.push('ReefAPI: ключ работает.')}catch(x){o.push('ReefAPI: '+x+'.')}
-  if(o.some(x=>/достучался/.test(x))&&!/github\.io$|^localhost$/.test(location.hostname))o.push('В чате Claude автозагрузка не работает, открой сайт maksratm2-hub.github.io/pricefromisr.');
+  if(o.some(x=>/не достучался/.test(x))&&!/github\.io$|^localhost$/.test(location.hostname))o.push('В чате Claude автозагрузка не работает, открой сайт maksratm2-hub.github.io/pricefromisr.');
   $('ks').textContent=o.join(' ')};
 document.addEventListener('error',e=>{if(e.target.matches?.('.pic img'))e.target.remove()},true);
 addEventListener('hashchange',route);
